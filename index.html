@@ -74,6 +74,27 @@
       color: var(--light);
     }
 
+    .links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .links a {
+      padding: 5px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      color: var(--text);
+      border-color: var(--light);
+    }
+
     .intro {
       margin-top: 24px;
     }
@@ -198,11 +219,15 @@
         <div>
           <h1>Shayan Kiyani</h1>
           <div class="subtitle">PhD Student, University of Pennsylvania</div>
-          <div class="email">shayank@seas.upenn.edu</div>
+          <div class="email"><a href="mailto:shayank@seas.upenn.edu">shayank@seas.upenn.edu</a></div>
+          <nav class="links" aria-label="Profiles">
+            <a href="https://drive.google.com/file/d/1K9BS7fysdGkKIPbUXF32c53T3AO-oIrx/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+            <a href="https://scholar.google.com/citations?user=R1oEJ0YAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          </nav>
 
           <div class="intro">
             <p>
-              I am a fourth-year PhD student at the University of Pennsylvania, where I am fortunate
+              I am a fifth-year PhD student at the University of Pennsylvania, where I am fortunate
               to work with Hamed Hassani and George Pappas. Before starting my PhD, I was a scientific
               intern at the Institute of Science and Technology Austria (ISTA), where I worked with
               Marco Mondelli for a year. I received my bachelor’s degree in Electrical Engineering
@@ -224,7 +249,9 @@
         <div>
           <div class="photo-frame">
             <img
-              src="Shayan_Kiyani_02.08.24_50 (2).jpg"
+              src="portrait.jpg"
+              width="668"
+              height="1000"
               alt="Portrait of Shayan Kiyani"
             />
           </div>
