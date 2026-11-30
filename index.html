@@ -4,389 +4,531 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shayan Kiyani</title>
+  <meta name="description" content="Shayan Kiyani is a PhD student at the University of Pennsylvania working on uncertainty quantification for AI, decision making under uncertainty, and human-AI collaboration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --text: #0f172a;
-      --muted: #475569;
-      --light: #64748b;
-      --border: #e2e8f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --light: #6b7280;
+      --border: #e5e7eb;
       --bg: #ffffff;
-      --card: #ffffff;
+      --soft: #f7f8fa;
+      --accent: #0b3c7d;
+      --accent-soft: #e8eef7;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e8eaee;
+        --muted: #b4bac4;
+        --light: #8d95a1;
+        --border: #2a303a;
+        --bg: #111418;
+        --soft: #181c22;
+        --accent: #8fb8f0;
+        --accent-soft: #1c2a3f;
+      }
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: var(--sans);
+      font-size: 16px;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 24px 56px;
-    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-    header {
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 40px;
     }
 
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+
+    .menu { display: flex; gap: 22px; font-size: 0.92rem; }
+    .menu a { color: var(--muted); }
+    .menu a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 220px;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 44px;
       align-items: start;
+      padding: 56px 0 48px;
     }
 
     h1 {
-      font-size: 3rem;
-      line-height: 1.05;
-      margin: 0;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-    }
-
-    .subtitle {
-      margin-top: 12px;
-      font-size: 1.125rem;
-      color: var(--muted);
-    }
-
-    .email {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: var(--light);
-    }
-
-    .links {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .links a {
-      padding: 5px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .links a:hover {
-      color: var(--text);
-      border-color: var(--light);
-    }
-
-    .intro {
-      margin-top: 24px;
-    }
-
-    .intro p {
-      margin: 0 0 18px 0;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      background: #f1f5f9;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    section {
-      padding-top: 40px;
-    }
-
-    h2 {
-      font-size: 1.6rem;
+      font-family: var(--serif);
+      font-size: 2.9rem;
+      line-height: 1.08;
       margin: 0;
       font-weight: 600;
       letter-spacing: -0.02em;
     }
 
-    .research-intro {
-      margin-top: 20px;
-      color: var(--muted);
-    }
+    .subtitle { margin-top: 10px; font-size: 1.05rem; color: var(--muted); }
 
-    .research-intro p {
-      margin: 0;
-    }
-
-    .cards {
-      margin-top: 24px;
-      display: grid;
-      gap: 20px;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      background: var(--card);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .card h3 {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    .card p {
-      margin: 10px 0 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .paper-list {
-      margin-top: 14px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .subgroup {
-      margin-top: 16px;
-    }
-
-    .subgroup-title {
-      font-weight: 600;
+    .tagline {
+      margin: 22px 0 0;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      line-height: 1.45;
       color: var(--text);
-      margin-bottom: 8px;
-      font-size: 0.95rem;
     }
 
-    .venue {
-      color: var(--light);
+    .bio { margin: 16px 0 0; color: var(--muted); }
+
+    .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .links a {
+      padding: 6px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    .footer-note {
-      margin-top: 22px;
-      font-size: 0.95rem;
-      color: var(--light);
+    .links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+    .links a.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .links a.primary:hover { opacity: 0.9; color: var(--bg); }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--soft);
     }
 
-    @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-      .photo-frame {
-        max-width: 240px;
-      }
+    /* ---------- Sections ---------- */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
 
-      h1 {
-        font-size: 2.3rem;
-      }
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      margin: 0 0 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .lead { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; margin: 0; }
+
+    .lead-sub { margin: 14px 0 0; color: var(--muted); }
+
+    .hint { margin: 30px 0 12px; font-size: 0.85rem; color: var(--light); }
+
+    /* ---------- Research themes (expandable) ---------- */
+    .themes { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+
+    .theme + .theme { border-top: 1px solid var(--border); }
+
+    .theme summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 20px;
+      gap: 6px 10px;
+      align-items: start;
+      padding: 18px 20px;
+    }
+
+    .theme summary::-webkit-details-marker { display: none; }
+    .theme summary:hover { background: var(--soft); }
+    .theme summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    .num { font-family: var(--serif); font-size: 1.05rem; color: var(--accent); font-weight: 600; padding-top: 1px; }
+
+    .theme h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+
+    .one-line { margin: 4px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+    .count { display: inline-block; margin-top: 8px; font-size: 0.8rem; color: var(--light); }
+
+    .chev { width: 10px; height: 10px; margin-top: 8px; border-right: 2px solid var(--light); border-bottom: 2px solid var(--light); transform: rotate(45deg); transition: transform 0.15s ease; }
+    .theme[open] .chev { transform: rotate(-135deg); margin-top: 12px; }
+    .theme[open] summary { background: var(--soft); }
+
+    .theme-body { padding: 4px 20px 20px 64px; background: var(--soft); }
+    .theme-body p { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; }
+
+    .mini { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 0.94rem; }
+    .mini li { padding-left: 14px; position: relative; }
+    .mini li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+    .venue { color: var(--light); white-space: nowrap; }
+
+    /* ---------- Publications ---------- */
+    .note { margin: -8px 0 20px; font-size: 0.88rem; color: var(--light); }
+
+    h3.group { margin: 30px 0 14px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--light); }
+    h3.group:first-of-type { margin-top: 0; }
+
+    .pubs { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; }
+
+    .pubs li { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; }
+
+    .where { font-size: 0.84rem; font-weight: 600; color: var(--accent); padding-top: 2px; }
+
+    .pub-title { font-weight: 500; color: var(--text); }
+    .pub-title:hover { color: var(--accent); }
+
+    .authors { margin-top: 2px; font-size: 0.92rem; color: var(--muted); }
+    .authors b { color: var(--text); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 600;
+      vertical-align: 2px;
+      white-space: nowrap;
+    }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 28px 0 44px; font-size: 0.88rem; color: var(--light); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 36px 0 36px; }
+      .hero > div:last-child { order: -1; }
+      .photo { max-width: 170px; }
+      h1 { font-size: 2.2rem; }
+      .tagline, .lead { font-size: 1.15rem; }
+      .menu { gap: 16px; }
+      section { padding: 36px 0; }
+      .theme-body { padding-left: 20px; }
+      .pubs li { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="hero">
-        <div>
-          <h1>Shayan Kiyani</h1>
-          <div class="subtitle">PhD Student, University of Pennsylvania</div>
-          <div class="email"><a href="mailto:shayank@seas.upenn.edu">shayank@seas.upenn.edu</a></div>
-          <nav class="links" aria-label="Profiles">
-            <a href="https://drive.google.com/file/d/1K9BS7fysdGkKIPbUXF32c53T3AO-oIrx/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
-            <a href="https://scholar.google.com/citations?user=R1oEJ0YAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a href="https://x.com/ShayanKiyani1" target="_blank" rel="noopener noreferrer">X</a>
-            <a href="https://www.linkedin.com/in/shayan-k-b97b6388/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </nav>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top">Shayan Kiyani</a>
+      <nav class="menu" aria-label="Sections">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="Shayan_Kiyani_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      </nav>
+    </div>
+  </div>
 
-          <div class="intro">
-            <p>
-              I am a fifth-year PhD student at the University of Pennsylvania, where I am fortunate
-              to work with Hamed Hassani and George Pappas. Before starting my PhD, I was a scientific
-              intern at the Institute of Science and Technology Austria (ISTA), where I worked with
-              Marco Mondelli for a year. I received my bachelor’s degree in Electrical Engineering
-              from Sharif University of Technology, with a major in Communication Systems and a minor
-              in Mathematics.
-            </p>
-            <p>
-              Broadly speaking, my research interests span distribution-free uncertainty quantification, decision-making under uncertainty, human-AI collaboration, and the alignment of AI uncertainty estimates with human preferences and downstream decisions.
-            </p>
-            <p>
-              You can find my
-              <a href="https://drive.google.com/file/d/1K9BS7fysdGkKIPbUXF32c53T3AO-oIrx/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
-              here. For a full list of publications, see my
-              <a href="https://scholar.google.com/citations?user=R1oEJ0YAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar profile</a>.
-            </p>
-          </div>
-        </div>
+  <main class="wrap" id="top">
+    <header class="hero">
+      <div>
+        <h1>Shayan Kiyani</h1>
+        <div class="subtitle">PhD Student, University of Pennsylvania</div>
 
-        <div>
-          <div class="photo-frame">
-            <img
-              src="portrait.jpg"
-              width="668"
-              height="1000"
-              alt="Portrait of Shayan Kiyani"
-            />
-          </div>
+        <p class="tagline">
+          I work on uncertainty quantification for AI: making model predictions reliable enough
+          for people, and for AI agents, to act on.
+        </p>
+
+        <p class="bio">
+          I am a fifth-year PhD student at the University of Pennsylvania, where I am fortunate to
+          work with Hamed Hassani and George Pappas. Before my PhD, I spent a year as a scientific
+          intern at the Institute of Science and Technology Austria (ISTA) with Marco Mondelli. I
+          received my bachelor’s degree in Electrical Engineering, with a minor in Mathematics,
+          from Sharif University of Technology.
+        </p>
+
+        <nav class="links" aria-label="Profiles">
+          <a class="primary" href="Shayan_Kiyani_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+          <a href="mailto:shayank@seas.upenn.edu">Email</a>
+          <a href="https://scholar.google.com/citations?user=R1oEJ0YAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://x.com/ShayanKiyani1" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.linkedin.com/in/shayan-k-b97b6388/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="photo">
+          <img src="portrait.jpg" width="668" height="1000" alt="Portrait of Shayan Kiyani" />
         </div>
       </div>
     </header>
 
-    <section>
+    <section id="research">
       <h2>Research</h2>
 
-      <div class="research-intro">
-        <p>
-          As AI advances to new generations every few years, both the models we build and the data
-          we feed them are becoming increasingly complex and harder to understand. This creates a
-          central challenge: how can we reliably deploy AI systems we do not fully understand into
-          the real world, where they may inform medical decisions, scientific discovery, automated
-          reasoning, and other high-stakes human workflows? I work toward this question. At the
-          center of my research is the development of distribution-free, black-box approaches to
-          uncertainty quantification for machine learning models. My goal is to use these tools to
-          design better interfaces between ML predictions and the real world, so that downstream
-          users can act on model outputs more reliably. This agenda has taken shape across several
-          connected directions:
-        </p>
-      </div>
+      <p class="lead">
+        How can we reliably deploy AI systems that we do not fully understand?
+      </p>
+      <p class="lead-sub">
+        I develop distribution-free, black-box methods for uncertainty quantification, and use
+        them to design better interfaces between model predictions and the real world, so that
+        the people and systems downstream can act on model outputs reliably. My work follows four
+        connected directions.
+      </p>
 
-      <div class="cards">
-        <div class="card">
-          <h3>Principles for connecting predictions to actions</h3>
-          <p>
-            I study the decision-theoretic foundations of uncertainty quantification: what form of
-            uncertainty should be communicated to a downstream decision maker, and what actions
-            should it induce? This line of work aims to make predictive uncertainty operational,
-            rather than merely descriptive.
-          </p>
-          <div class="paper-list">
+      <p class="hint">Select a direction for more detail and related papers.</p>
+
+      <div class="themes">
+        <details class="theme">
+          <summary>
+            <span class="num">1</span>
             <div>
-              <a href="https://arxiv.org/pdf/2502.02561" target="_blank" rel="noopener noreferrer">
-                Decision Theoretic Foundations for Conformal Prediction: Optimal Uncertainty Quantification for Risk-Averse Agents
-              </a>
-              <span class="venue">, ICML 2025.</span>
+              <h3>Connecting predictions to actions</h3>
+              <p class="one-line">What uncertainty should a model communicate to a decision maker, and what actions should it lead to?</p>
+              <span class="count">3 papers</span>
             </div>
-            <div>
-              <a href="https://arxiv.org/pdf/2510.23471" target="_blank" rel="noopener noreferrer">
-                Robust Decision-Making with Partially Calibrated Forecasters
-              </a>
-              <span class="venue">, ICLR 2026.</span>
-            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="theme-body">
+            <p>
+              I study the decision-theoretic foundations of uncertainty quantification. The aim is
+              to make predictive uncertainty operational rather than merely descriptive: tied
+              directly to the decisions it informs, including for risk-averse decision makers.
+            </p>
+            <ul class="mini">
+              <li><a href="https://arxiv.org/abs/2502.02561" target="_blank" rel="noopener noreferrer">Decision Theoretic Foundations for Conformal Prediction: Optimal Uncertainty Quantification for Risk-Averse Agents</a> <span class="venue">ICML 2025, Spotlight</span></li>
+              <li><a href="https://arxiv.org/abs/2510.23471" target="_blank" rel="noopener noreferrer">Robust Decision Making with Partially Calibrated Forecasts</a> <span class="venue">ICLR 2026</span></li>
+              <li><a href="https://arxiv.org/abs/2606.05551" target="_blank" rel="noopener noreferrer">Conformal Risk-Averse Decision Making with Action Conditional Guarantee</a> <span class="venue">ICML 2026</span></li>
+            </ul>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h3>Human-AI collaboration</h3>
-          <p>
-            A central theme in my work is how uncertainty and interaction should be designed when
-            humans and AI systems collaborate. I am interested in frameworks that preserve human
-            strengths, avoid counterfactual harm, and enable AI systems to be genuinely helpful in
-            a range of scenarios.
-          </p>
-
-          <div class="subgroup">
-            <div class="subgroup-title">Collaborative uncertainty quantification</div>
-            <div class="paper-list">
-              <div>
-                <a href="https://arxiv.org/pdf/2510.23476" target="_blank" rel="noopener noreferrer">
-                  Human-AI Collaborative Uncertainty Quantification
-                </a>
-                <span class="venue">, ICML 2026.</span>
-              </div>
-              <div>
-                <a href="https://arxiv.org/pdf/2602.17646" target="_blank" rel="noopener noreferrer">
-                  Multi-Round Human-AI Collaboration with User-Specified Requirements
-                </a>
-                <span class="venue">, ICML 2026.</span>
-              </div>
+        <details class="theme">
+          <summary>
+            <span class="num">2</span>
+            <div>
+              <h3>Human-AI collaboration</h3>
+              <p class="one-line">How should uncertainty and interaction be designed when people and AI systems work together?</p>
+              <span class="count">3 papers</span>
             </div>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="theme-body">
+            <p>
+              I am interested in frameworks that preserve human strengths, avoid counterfactual
+              harm, and enable AI systems to be genuinely helpful across a range of scenarios,
+              from single predictions to multi-round interactions.
+            </p>
+            <ul class="mini">
+              <li><a href="https://arxiv.org/abs/2510.23476" target="_blank" rel="noopener noreferrer">Human-AI Collaborative Uncertainty Quantification</a> <span class="venue">ICML 2026</span></li>
+              <li><a href="https://arxiv.org/abs/2602.17646" target="_blank" rel="noopener noreferrer">Multi-Round Human-AI Collaboration with User-Specified Requirements</a> <span class="venue">ICML 2026</span></li>
+              <li><a href="https://arxiv.org/abs/2610.22661" target="_blank" rel="noopener noreferrer">Edit Discovery in Human-AI Interactions</a> <span class="venue">Preprint, 2026</span></li>
+            </ul>
           </div>
+        </details>
 
-          <div class="subgroup">
-            <div class="subgroup-title">Collaborative reasoning</div>
-            <div class="paper-list">
-              <div>
-                <a href="https://arxiv.org/pdf/2602.17633" target="_blank" rel="noopener noreferrer">
-                  When to Trust the Cheap Check: Weak and Strong Verification for Reasoning
-                </a>
-                <span class="venue">, ICML 2026.</span>
-              </div>
+        <details class="theme">
+          <summary>
+            <span class="num">3</span>
+            <div>
+              <h3>Decision support for AI agents</h3>
+              <p class="one-line">When can an AI agent trust a cheap check, and when should it call on costly help from a stronger model, a tool, or a person?</p>
+              <span class="count">3 papers</span>
             </div>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="theme-body">
+            <p>
+              In agentic systems, the classical roles of decision support are reversed: AI agents
+              act on behalf of users, while humans and tools become support mechanisms around
+              them. I study when an agent should seek support or verification, so that errors
+              stay controlled while costly support is used as little as possible.
+            </p>
+            <ul class="mini">
+              <li><a href="https://arxiv.org/abs/2606.12587" target="_blank" rel="noopener noreferrer">Strategic Decision Support for AI Agents</a> <span class="venue">NeurIPS 2026</span></li>
+              <li><a href="https://arxiv.org/abs/2602.17633" target="_blank" rel="noopener noreferrer">When to Trust the Cheap Check: Weak and Strong Verification for Reasoning</a> <span class="venue">ICML 2026, Spotlight</span></li>
+              <li><a href="https://arxiv.org/abs/2610.22245" target="_blank" rel="noopener noreferrer">Disagreement-Guided Weak-to-Strong Routing</a> <span class="venue">Preprint, 2026</span></li>
+            </ul>
           </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h3>Conformal prediction</h3>
-          <p>
-            Conformal prediction is a recurring foundation throughout my research. I work on making
-            conformal methods more informative, efficient, and robust, including questions around
-            conditional guarantees, distribution shift, online settings, and new uncertainty
-            quantification challenges arising in modern generative models.
-          </p>
-          <div class="paper-list">
+        <details class="theme">
+          <summary>
+            <span class="num">4</span>
             <div>
-              <a href="https://arxiv.org/pdf/2404.17487" target="_blank" rel="noopener noreferrer">
-                Conformal Prediction with Learned Features
-              </a>
-              <span class="venue">, ICML 2024.</span>
+              <h3>Conformal prediction</h3>
+              <p class="one-line">Making conformal methods more informative, efficient, and robust.</p>
+              <span class="count">5 papers</span>
             </div>
-            <div>
-              <a href="https://arxiv.org/pdf/2406.18814" target="_blank" rel="noopener noreferrer">
-                Length Optimization in Conformal Prediction
-              </a>
-              <span class="venue">, NeurIPS 2024.</span>
-            </div>
-            <div>
-              <a href="https://arxiv.org/pdf/2502.13030" target="_blank" rel="noopener noreferrer">
-                Conformal Inference under High-Dimensional Covariate Shifts via Likelihood-Ratio Regularization
-              </a>
-              <span class="venue">, NeurIPS 2025.</span>
-            </div>
-            <div>
-              <a href="https://arxiv.org/pdf/2502.10947" target="_blank" rel="noopener noreferrer">
-                The Relationship between No-Regret Learning and Online Conformal Prediction
-              </a>
-              <span class="venue">, ICML 2025.</span>
-            </div>
-            <div>
-              <a href="https://arxiv.org/pdf/2506.05497" target="_blank" rel="noopener noreferrer">
-                Conformal Prediction Beyond the Seen: A Missing Mass Perspective for Uncertainty Quantification in Generative Models
-              </a>
-              <span class="venue">, NeurIPS 2025.</span>
-            </div>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="theme-body">
+            <p>
+              Conformal prediction is a recurring foundation throughout my research. I work on
+              conditional guarantees, distribution shift, online settings, and the new
+              uncertainty quantification challenges that arise in modern generative models.
+            </p>
+            <ul class="mini">
+              <li><a href="https://arxiv.org/abs/2506.05497" target="_blank" rel="noopener noreferrer">Conformal Prediction Beyond the Seen: A Missing Mass Perspective for Uncertainty Quantification in Generative Models</a> <span class="venue">NeurIPS 2025</span></li>
+              <li><a href="https://arxiv.org/abs/2502.13030" target="_blank" rel="noopener noreferrer">Conformal Inference under High-Dimensional Covariate Shifts via Likelihood-Ratio Regularization</a> <span class="venue">NeurIPS 2025</span></li>
+              <li><a href="https://arxiv.org/abs/2502.10947" target="_blank" rel="noopener noreferrer">The Relationship between No-Regret Learning and Online Conformal Prediction</a> <span class="venue">ICML 2025</span></li>
+              <li><a href="https://arxiv.org/abs/2406.18814" target="_blank" rel="noopener noreferrer">Length Optimization in Conformal Prediction</a> <span class="venue">NeurIPS 2024</span></li>
+              <li><a href="https://arxiv.org/abs/2404.17487" target="_blank" rel="noopener noreferrer">Conformal Prediction with Learned Features</a> <span class="venue">ICML 2024</span></li>
+            </ul>
           </div>
-        </div>
+        </details>
       </div>
     </section>
-  </div>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="note">* denotes equal contribution.</p>
+
+      <h3 class="group">Preprints</h3>
+      <ul class="pubs">
+        <li>
+          <div class="where">arXiv 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2610.22245" target="_blank" rel="noopener noreferrer">Disagreement-Guided Weak-to-Strong Routing</a>
+            <div class="authors">Sima Noorani*, <b>Shayan Kiyani</b>*, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">arXiv 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2610.22661" target="_blank" rel="noopener noreferrer">Edit Discovery in Human-AI Interactions</a>
+            <div class="authors">Alireza Mirrokni, <b>Shayan Kiyani</b>, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="group">Conference papers</h3>
+      <ul class="pubs">
+        <li>
+          <div class="where">NeurIPS 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2606.12587" target="_blank" rel="noopener noreferrer">Strategic Decision Support for AI Agents</a>
+            <div class="authors"><b>Shayan Kiyani</b>*, Sima Noorani*, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2602.17633" target="_blank" rel="noopener noreferrer">When to Trust the Cheap Check: Weak and Strong Verification for Reasoning</a><span class="badge">Spotlight</span>
+            <div class="authors"><b>Shayan Kiyani</b>, Sima Noorani, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2602.17646" target="_blank" rel="noopener noreferrer">Multi-Round Human-AI Collaboration with User-Specified Requirements</a>
+            <div class="authors">Sima Noorani*, <b>Shayan Kiyani</b>*, Hamed Hassani, George Pappas</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2510.23476" target="_blank" rel="noopener noreferrer">Human-AI Collaborative Uncertainty Quantification</a>
+            <div class="authors">Sima Noorani*, <b>Shayan Kiyani</b>*, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2606.05551" target="_blank" rel="noopener noreferrer">Conformal Risk-Averse Decision Making with Action Conditional Guarantee</a>
+            <div class="authors">Zihan Zhu*, <b>Shayan Kiyani</b>*, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICLR 2026</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2510.23471" target="_blank" rel="noopener noreferrer">Robust Decision Making with Partially Calibrated Forecasts</a>
+            <div class="authors"><b>Shayan Kiyani</b>, Hamed Hassani, George Pappas, Aaron Roth</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">NeurIPS 2025</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2506.05497" target="_blank" rel="noopener noreferrer">Conformal Prediction Beyond the Seen: A Missing Mass Perspective for Uncertainty Quantification in Generative Models</a>
+            <div class="authors">Sima Noorani*, <b>Shayan Kiyani</b>*, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">NeurIPS 2025</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2502.13030" target="_blank" rel="noopener noreferrer">Conformal Inference under High-Dimensional Covariate Shifts via Likelihood-Ratio Regularization</a>
+            <div class="authors">Sunay Joshi*, <b>Shayan Kiyani</b>*, George Pappas, Edgar Dobriban, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2025</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2502.02561" target="_blank" rel="noopener noreferrer">Decision Theoretic Foundations for Conformal Prediction: Optimal Uncertainty Quantification for Risk-Averse Agents</a><span class="badge">Spotlight</span>
+            <div class="authors"><b>Shayan Kiyani</b>, George Pappas, Aaron Roth, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2025</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2502.10947" target="_blank" rel="noopener noreferrer">The Relationship between No-Regret Learning and Online Conformal Prediction</a>
+            <div class="authors">Ramya Ramalingam, <b>Shayan Kiyani</b>, Aaron Roth</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">NeurIPS 2024</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2406.18814" target="_blank" rel="noopener noreferrer">Length Optimization in Conformal Prediction</a>
+            <div class="authors"><b>Shayan Kiyani</b>, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2024</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2404.17487" target="_blank" rel="noopener noreferrer">Conformal Prediction with Learned Features</a>
+            <div class="authors"><b>Shayan Kiyani</b>, George Pappas, Hamed Hassani</div>
+          </div>
+        </li>
+        <li>
+          <div class="where">ICML 2023</div>
+          <div>
+            <a class="pub-title" href="https://arxiv.org/abs/2302.01629" target="_blank" rel="noopener noreferrer">Beyond the Universal Law of Robustness: Sharper Laws for Random Features and Neural Tangent Kernels</a><span class="badge">Oral</span>
+            <div class="authors">Simone Bombari, <b>Shayan Kiyani</b>, Marco Mondelli</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Shayan Kiyani · <a href="mailto:shayank@seas.upenn.edu">shayank@seas.upenn.edu</a></span>
+      <span>Last updated November 2026</span>
+    </div>
+  </footer>
 </body>
 </html>
